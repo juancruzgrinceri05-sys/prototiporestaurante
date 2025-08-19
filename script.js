@@ -78,5 +78,39 @@ document.querySelectorAll('.faq-question').forEach(q => {
   update();
 })();
 
+// Swipe en catálogo
+const catalogoTrack = document.querySelector('.catalogo-track');
+let startX = 0;
+let endX = 0;
+
+catalogoTrack.addEventListener('touchstart', (e) => {
+  startX = e.touches[0].clientX;
+});
+
+catalogoTrack.addEventListener('touchmove', (e) => {
+  endX = e.touches[0].clientX;
+});
+
+catalogoTrack.addEventListener('touchend', () => {
+  let diff = startX - endX;
+  if (diff > 50) { // swipe hacia izquierda
+    moverCatalogo('next');
+  } else if (diff < -50) { // swipe hacia derecha
+    moverCatalogo('prev');
+  }
+});
+
+// Función de mover catálogo (ya debe existir, solo asegúrate de llamarla)
+function moverCatalogo(direccion) {
+  const track = document.querySelector('.catalogo-track');
+  const producto = document.querySelector('.catalogo-track .producto');
+  const productoWidth = producto.offsetWidth + 10; // incluir margen
+  if (direccion === 'next') {
+    track.scrollBy({ left: productoWidth, behavior: 'smooth' });
+  } else {
+    track.scrollBy({ left: -productoWidth, behavior: 'smooth' });
+  }
+}
 
 });
+
