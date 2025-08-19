@@ -1,0 +1,237 @@
+/* General */
+body { 
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+  margin:0; 
+  padding:0; 
+  background:#f4f4f4; 
+  color:#333;
+  line-height:1.6;
+}
+h2 { 
+  text-align:center; 
+  margin:30px 0; 
+  font-size:2em;
+  color:#2c3e50;
+}
+
+/* Secciones */
+section {
+  margin: 60px 0;
+  padding: 0 20px;
+}
+
+/* Header */
+nav { 
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  padding:15px 30px; 
+  background:#fff; 
+  box-shadow:0 2px 8px rgba(0,0,0,0.1); 
+  position:relative; 
+  z-index:100;
+}
+.nav-links { 
+  display:flex; 
+  gap:20px; 
+}
+.nav-links a { 
+  text-decoration:none; 
+  color:#2c3e50; 
+  font-weight:600; 
+  transition:0.3s;
+}
+.nav-links a:hover { color:#e67e22; }
+.menu-toggle { 
+  display:none; 
+  cursor:pointer; 
+  font-size:26px; 
+  color:#2c3e50;
+}
+
+/* Menu responsive */
+@media screen and (max-width:768px){
+  .nav-links {
+    position:absolute; 
+    top:60px; 
+    right:0; 
+    background:#fff; 
+    flex-direction:column;
+    width:220px; 
+    border:1px solid #ddd; 
+    padding:15px; 
+    display:none; 
+    box-shadow:0 4px 12px rgba(0,0,0,0.2); 
+  }
+  .nav-links.show { display:flex; }
+  .menu-toggle { display:block; }
+}
+
+/* Carrusel principal */
+.carousel { 
+  position:relative; 
+  width:100%; 
+  max-width:1000px; 
+  margin:auto; 
+  overflow:hidden; 
+  border-radius:12px; 
+  box-shadow:0 6px 15px rgba(0,0,0,0.2); 
+}
+.carousel-images { 
+  display:flex; 
+  transition: transform 0.5s ease-in-out; 
+}
+.carousel-images img { 
+  min-width:100%; 
+  height:450px; 
+  object-fit:cover; 
+  display:block; 
+  border-radius:12px;
+}
+.carousel-btn { 
+  position:absolute; 
+  top:50%; 
+  transform:translateY(-50%); 
+  background:rgba(0,0,0,0.6); 
+  color:#fff; 
+  border:none; 
+  padding:12px; 
+  cursor:pointer; 
+  border-radius:50%; 
+  font-size:20px; 
+  transition:0.3s;
+}
+.carousel-btn:hover { background:rgba(0,0,0,0.8); }
+.prev { left:15px; } 
+.next { right:15px; }
+
+/* Catálogo carrusel */
+.catalogo-wrapper {
+  position: relative;
+  max-width: 1000px;
+  margin: auto;
+  overflow: hidden;
+}
+.catalogo-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+.catalogo-track .producto {
+  flex: 0 0 25%; /* 4 productos visibles */
+  box-sizing: border-box;
+  padding: 15px;
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  margin: 5px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.catalogo-track .producto:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+.catalogo-track .producto img {
+  width:100%;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.catalogo-track .precio {
+  font-weight:bold;
+  color:#e67e22;
+}
+.catalogo-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  border-radius: 50%;
+  font-size: 20px;
+  z-index: 10;
+  transition:0.3s;
+}
+.catalogo-btn:hover { background: rgba(0,0,0,0.8); }
+.catalogo-btn.prev { left: 10px; }
+.catalogo-btn.next { right: 10px; }
+
+/* Mapa */
+.mapa {
+  max-width: 800px;
+  margin: auto;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+}
+.mapa iframe { 
+  width:100%; 
+  height:400px; 
+  border:0; 
+}
+
+/* FAQ */
+.faq-item { 
+  margin:15px auto; 
+  max-width:800px; 
+  border-bottom:1px solid #ddd; 
+  padding:12px; 
+}
+.faq-question { 
+  font-weight:bold; 
+  cursor:pointer; 
+  position:relative;
+}
+.faq-question::after {
+  content:'\25BC';
+  position:absolute;
+  right:0;
+  transition: transform 0.3s;
+}
+.faq-question.active::after { transform: rotate(180deg); }
+.faq-answer { 
+  display:none; 
+  padding-top:8px; 
+  color:#555;
+}
+
+/* Redes */
+.redes { 
+  text-align:center; 
+  gap:20px; 
+  display:flex; 
+  justify-content:center; 
+  margin:30px 0; 
+}
+.redes a { 
+  font-size:28px; 
+  text-decoration:none; 
+  color:#2c3e50;
+  transition:0.3s;
+}
+.redes a:hover { color:#e67e22; }
+
+/* WhatsApp flotante solo logo */
+.whatsapp-float {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 75px;       /* ancho igual al logo */
+  height: 75px;      /* alto igual al logo */
+  cursor: pointer;
+  z-index: 1000;
+  transition: transform 0.3s;
+}
+
+.whatsapp-float img {
+  width: 100%;       /* ocupa todo el botón */
+  height: 100%;
+  display: block;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+}
+
