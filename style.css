@@ -235,3 +235,18 @@ nav {
   transform: scale(1.1);
 }
 
+/* Catálogo en móviles */
+@media screen and (max-width: 768px) {
+  .catalogo-track .producto {
+    flex: 0 0 50%; /* 2 productos por fila en celular */
+    padding: 10px;
+  }
+
+  .catalogo-track .producto img {
+    height: 180px; /* altura uniforme */
+    object-fit: cover; /* recorta para llenar sin deformar */
+    width: 100%;
+  }
+}
+
+
